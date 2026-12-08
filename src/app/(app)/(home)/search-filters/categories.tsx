@@ -1,15 +1,15 @@
 "use client";
 
 import { CategoryDropdown } from "./category-dropdown";
-import { CustomCategory } from "../types";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { ListFilterIcon } from "lucide-react";
 import { CategoriesSidebar } from "./categories-sidebar";
+import { CategoriesGetManyOutput } from "@/modules/categories/types";
 
 interface Props {
-  data: CustomCategory[];
+  data: CategoriesGetManyOutput;
 }
 
 export const Categories = ({ data }: Props) => {
@@ -62,7 +62,6 @@ export const Categories = ({ data }: Props) => {
       <CategoriesSidebar
         open={isSidebarOpen}
         onOpenChange={setIsSidebarOpen}
-        data={data}
       />
       {/* Hidden div to measure all items */}
       <div
@@ -105,8 +104,8 @@ export const Categories = ({ data }: Props) => {
                 !isAnyHovered &&
                 "bg-white border-primary",
             )}
-            onClick={() => setIsSidebarOpen(true)}
-            variant="elevated"
+              onClick={() => setIsSidebarOpen(true)}
+              variant="elevated"
           >
             View All
             <ListFilterIcon className="ml-2" />
