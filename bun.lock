@@ -8,6 +8,7 @@
         "@hookform/resolvers": "^7.0.10",
         "@payloadcms/db-mongodb": "^3.94.2",
         "@payloadcms/next": "^3.94.2",
+        "@payloadcms/plugin-multi-tenant": "3.94.2",
         "@payloadcms/richtext-lexical": "^3.94.2",
         "@tanstack/react-query": "^5.108.6",
         "@trpc/client": "^11.36.6",
@@ -415,6 +416,8 @@
     "@payloadcms/graphql": ["@payloadcms/graphql@3.94.2", "https://registry.npmmirror.com/@payloadcms/graphql/-/graphql-3.94.2.tgz", { "dependencies": { "graphql-scalars": "1.22.2", "pluralize": "8.0.0", "ts-essentials": "10.0.3", "tsx": "4.23.15" }, "peerDependencies": { "graphql": "^16.8.1", "payload": "3.94.2" }, "bin": { "payload-graphql": "bin.js" } }, "sha512-3MYKZcBhDTBrDkO7EK9uRzPEQVkBg6tuWtNZoTi5MuFp+Ve8jJDqakpwyA4UJcNbt5pi26i0/+T6ncFQafmnYg=="],
 
     "@payloadcms/next": ["@payloadcms/next@3.94.2", "https://registry.npmmirror.com/@payloadcms/next/-/next-3.94.2.tgz", { "dependencies": { "@dnd-kit/core": "6.3.1", "@dnd-kit/modifiers": "9.0.0", "@dnd-kit/sortable": "10.0.0", "@payloadcms/graphql": "3.94.2", "@payloadcms/translations": "3.94.2", "@payloadcms/ui": "3.94.2", "busboy": "^1.6.0", "dequal": "2.0.3", "file-type": "21.3.4", "graphql-http": "^1.22.0", "graphql-playground-html": "1.6.30", "http-status": "2.1.0", "path-to-regexp": "6.3.0", "qs-esm": "8.0.1", "sass": "1.77.4", "uuid": "13.0.2" }, "peerDependencies": { "graphql": "^16.8.1", "next": ">=15.2.9 <15.3.0 || >=15.3.9 <15.4.0 || >=15.4.11 <15.5.0 || >=16.4.5 <17.0.0", "payload": "3.94.2" } }, "sha512-KHz6vPhJrIwj9Cm7gYKHhnT41T0wsByMovMqMBZeqK3s0PvtahO7MeCOS2RS93jn+uI+75nz+SRAdfuSf0aUow=="],
+
+    "@payloadcms/plugin-multi-tenant": ["@payloadcms/plugin-multi-tenant@3.94.2", "https://registry.npmmirror.com/@payloadcms/plugin-multi-tenant/-/plugin-multi-tenant-3.94.2.tgz", { "peerDependencies": { "@payloadcms/ui": "3.94.2", "payload": "3.94.2" } }, "sha512-/WhnC0VDbOOnhEjwnqOOjH1bkzq5Ws3Ap5aLhq+bKMpk5X2FsLGiVp9pBM/IVGl/EJBjvNgoY4B/in6rftDiKg=="],
 
     "@payloadcms/richtext-lexical": ["@payloadcms/richtext-lexical@3.94.2", "https://registry.npmmirror.com/@payloadcms/richtext-lexical/-/richtext-lexical-3.94.2.tgz", { "dependencies": { "@lexical/clipboard": "0.50.0", "@lexical/headless": "0.50.0", "@lexical/html": "0.50.0", "@lexical/link": "0.50.0", "@lexical/list": "0.50.0", "@lexical/mark": "0.50.0", "@lexical/react": "0.50.0", "@lexical/rich-text": "0.50.0", "@lexical/selection": "0.50.0", "@lexical/table": "0.50.0", "@lexical/utils": "0.50.0", "@payloadcms/translations": "3.94.2", "@payloadcms/ui": "3.94.2", "acorn": "8.16.0", "bson-objectid": "2.0.4", "csstype": "3.1.3", "dequal": "2.0.3", "escape-html": "1.0.3", "jsox": "1.2.121", "lexical": "0.50.0", "mdast-util-from-markdown": "2.0.2", "mdast-util-mdx-jsx": "3.1.3", "micromark-extension-mdx-jsx": "3.0.1", "qs-esm": "8.0.1", "react-error-boundary": "4.1.2", "ts-essentials": "10.0.3", "uuid": "13.0.2" }, "peerDependencies": { "@faceless-ui/modal": "3.0.0", "@faceless-ui/scroll-info": "2.0.0", "@payloadcms/next": "3.94.2", "payload": "3.94.2", "react": "~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1", "react-dom": "~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1" } }, "sha512-C+n79RaweFZeNxOi8MrtiA7RHfL2+4f7zeDds5UxRBOOtbDjVG92nONxQ8/cr1a4U/0SdiYqD9u0aOaPBO7QWA=="],
 

@@ -16,6 +16,7 @@
     "@hookform/resolvers": "^7.0.10",
     "@payloadcms/db-mongodb": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
+    "@payloadcms/plugin-multi-tenant": "3.94.2",
     "@payloadcms/richtext-lexical": "^3.94.2",
     "@tanstack/react-query": "^5.108.6",
     "@trpc/client": "^11.36.6",
