@@ -17,8 +17,8 @@ export const Products: CollectionConfig = {
       type: "number",
       required: true,
       admin: {
-        description: "Price in USD"
-      }
+        description: "Price in USD",
+      },
     },
     {
       name: "category",
@@ -38,7 +38,16 @@ export const Products: CollectionConfig = {
       relationTo: "media",
     },
     {
-      name: "refundPolicy", 
+      name: "cover",
+      type: "upload",
+      relationTo: "media",
+      admin: {
+        description:
+          "Wide banner on the product page. If empty, the product image is used.",
+      },
+    },
+    {
+      name: "refundPolicy",
       type: "select",
       options: ["30-day", "14-day", "7-day", "3-day", "1-day", "no-refunds"],
       defaultValue: "30-day",
