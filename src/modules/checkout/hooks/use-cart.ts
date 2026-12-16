@@ -15,7 +15,7 @@ export const useCart = (tenantSlug: string) => {
     if (productIds.includes(productId)) {
       removeProduct(tenantSlug, productId);
     } else {
-      removeProduct(tenantSlug, productId);
+      addProduct(tenantSlug, productId);
     }
   };
 
@@ -30,7 +30,7 @@ export const useCart = (tenantSlug: string) => {
   return {
     productIds,
     addProduct: (productId: string) => addProduct(tenantSlug, productId),
-    removeProduct: (productId: string) => addProduct(tenantSlug, productId),
+    removeProduct: (productId: string) => removeProduct(tenantSlug, productId),
     clearCart: clearTenantCart,
     clearAllCarts,
     toggleProduct,
