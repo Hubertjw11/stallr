@@ -64,7 +64,7 @@ export const ProductCard = ({
             <div className="flex items-center gap-1">
               <StarIcon className="size-3.5 fill-black" />
               <p className="text-sm font-medium">
-                {reviewRating} ({reviewCount})
+                {reviewRating.toFixed(1)} ({reviewCount})
               </p>
             </div>
           )}

@@ -16,6 +16,7 @@ import {
 import { StarPicker } from "@/components/star-picker";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 interface Props {
   productId: string;
@@ -30,6 +31,7 @@ const formSchema = z.object({
 export const ReviewForm = ({ productId, initialData }: Props) => {
   const [isPreview, setIsPreview] = useState(!!initialData);
   const trpc = useTRPC();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const createReview = useMutation(
     trpc.reviews.create.mutationOptions({
@@ -40,6 +42,7 @@ export const ReviewForm = ({ productId, initialData }: Props) => {
           }),
         );
         setIsPreview(true);
+        router.refresh();
       },
       onError: (error) => {
         toast.error(error.message);
@@ -55,6 +58,7 @@ export const ReviewForm = ({ productId, initialData }: Props) => {
           }),
         );
         setIsPreview(true);
+        router.refresh();
       },
       onError: (error) => {
         toast.error(error.message);

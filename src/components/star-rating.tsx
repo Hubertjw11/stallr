@@ -17,8 +17,9 @@ export const StarRating = ({
   iconClassName,
   text,
 }: StarRatingProps) => {
-  const safeRating = Math.max(MIN_RATING, Math.min(rating, MAX_RATING));
-
+  const safeRating = Math.round(
+    Math.max(MIN_RATING, Math.min(rating, MAX_RATING)),
+  );
   return (
     <div className={cn("flex items-center gap-x-1", className)}>
       {Array.from({ length: MAX_RATING }).map((_, index) => (
