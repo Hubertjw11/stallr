@@ -123,6 +123,9 @@ export const checkoutRouter = createTRPCRouter({
             in: input.ids,
           },
         },
+        select: {
+          content: false,
+        },
       });
 
       if (data.totalDocs !== input.ids.length) {
