@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { stripe } from "./lib/stripe";
 
 const categories = [
   {
@@ -137,8 +138,20 @@ const categories = [
   },
 ];
 
+const tags = [
+  "Programming",
+  "Web Design",
+  "Linux",
+  "Usability",
+  "Habits",
+  "Psychology",
+  "Decision Making",
+  "Philosophy",
+];
+
 const seed = async () => {
   const payload = await getPayload({ config });
+  const adminAccount = await stripe.accounts.create({});
 
   // Create admin tenant
   const adminTenant = await payload.create({
@@ -146,7 +159,7 @@ const seed = async () => {
     data: {
       name: "admin",
       slug: "admin",
-      stripeAccountId: "admin",
+      stripeAccountId: adminAccount.id,
     },
   });
 
@@ -187,6 +200,13 @@ const seed = async () => {
         },
       });
     }
+  }
+
+  for (const name of tags) {
+    await payload.create({
+      collection: "tags",
+      data: { name },
+    });
   }
 };
 

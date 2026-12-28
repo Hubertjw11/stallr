@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { headers as getHeaders } from "next/headers";
 import { loginSchema, registerSchema } from "../schemas";
 import { generateAuthCookie } from "../utils";
+import { stripe } from "@/lib/stripe";
 
 export const authRouter = createTRPCRouter({
   session: baseProcedure.query(async ({ ctx }) => {
@@ -19,9 +20,10 @@ export const authRouter = createTRPCRouter({
         collection: "users",
         limit: 1,
         where: {
-          username: {
-            equals: input.username,
-          },
+          or: [
+            { username: { equals: input.username } },
+            { email: { equals: input.email.toLowerCase() } },
+          ],
         },
       });
       const existingUser = existingData.docs[0];
@@ -29,7 +31,15 @@ export const authRouter = createTRPCRouter({
       if (existingUser) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: "Username already taken",
+          message: "Username or email already taken",
+        });
+      }
+
+      const account = await stripe.accounts.create({});
+      if (!account) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Failed to create Stripe account",
         });
       }
 
@@ -38,7 +48,7 @@ export const authRouter = createTRPCRouter({
         data: {
           name: input.username,
           slug: input.username,
-          stripeAccountId: "test",
+          stripeAccountId: account.id,
         },
       });
 
