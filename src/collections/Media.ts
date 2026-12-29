@@ -1,14 +1,14 @@
-import { isSuperAdmin } from "@/lib/access";
+import { isSeller, isSuperAdmin } from "@/lib/access";
 import type { CollectionConfig } from "payload";
 
 export const Media: CollectionConfig = {
   slug: "media",
   access: {
-    read: () => true,
+    read: ({ req }) => Boolean(req.user),
     delete: ({ req }) => isSuperAdmin(req.user),
   },
   admin: {
-    hidden: ({ user }) => !isSuperAdmin(user),
+    hidden: ({ user }) => !isSuperAdmin(user) && !isSeller(user),
   },
   fields: [
     {

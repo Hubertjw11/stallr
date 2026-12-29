@@ -79,6 +79,11 @@ export const checkoutRouter = createTRPCRouter({
                 equals: input.tenantSlug,
               },
             },
+            {
+              isArchived: {
+                not_equals: true,
+              },
+            },
           ],
         },
       });
@@ -187,9 +192,18 @@ export const checkoutRouter = createTRPCRouter({
         depth: 2, // Populate "category", "image", "tenant" & "tenant.image"
         pagination: false,
         where: {
-          id: {
-            in: input.ids,
-          },
+          and: [
+            {
+              id: {
+                in: input.ids,
+              },
+            },
+            {
+              isArchived: {
+                not_equals: true,
+              },
+            },
+          ],
         },
         select: {
           content: false,

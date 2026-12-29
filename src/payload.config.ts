@@ -14,7 +14,7 @@ import { Tags } from "./collections/Tags";
 import { Tenants } from "./collections/Tenants";
 import { Orders } from "./collections/Orders";
 import { Reviews } from "./collections/Reviews";
-import { isSuperAdmin } from "./lib/access";
+import { canOpenFile, isSuperAdmin } from "./lib/access";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -26,8 +26,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      beforeNavLinks: ["@/components/stripe-verify#StripeVerify"]
-    }
+      beforeNavLinks: ["@/components/stripe-verify#StripeVerify"],
+    },
   },
   collections: [
     Users,
@@ -52,6 +52,10 @@ export default buildConfig({
     multiTenantPlugin<Config>({
       collections: {
         products: {},
+        media: {
+          accessResultOverride: ({ accessResult, ...args }) =>
+            args.isReadingStaticFile ? canOpenFile(args) : accessResult,
+        },
       },
       tenantsArrayField: {
         includeDefaultField: false,
