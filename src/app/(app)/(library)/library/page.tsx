@@ -4,6 +4,8 @@ import { caller, getQueryClient, trpc } from "@/trpc/server";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { redirect } from "next/navigation";
 
+export const dynamic = "force-dynamic"
+
 const Page = async () => {
   const session = await caller.auth.session();
 
