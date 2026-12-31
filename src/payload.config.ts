@@ -54,8 +54,12 @@ export default buildConfig({
       collections: {
         products: {},
         media: {
-          accessResultOverride: ({ accessResult, ...args }) =>
-            args.isReadingStaticFile ? canOpenFile(args) : accessResult,
+          accessResultOverride: async ({ accessResult, ...args }) => {
+            if (!args.isReadingStaticFile) return accessResult;
+
+            const allowed = await canOpenFile(args);
+            return allowed && { filename: { equals: args.data?.filename } };
+          },
         },
       },
       tenantsArrayField: {
