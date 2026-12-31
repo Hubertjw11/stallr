@@ -35,7 +35,7 @@ const ProductFilter = ({ title, className, children }: ProductFiltersProps) => {
 export const ProductFilters = () => {
   const [filters, setFilters] = useProductFilters();
   const hasAnyFilters = Object.entries(filters).some(([key, value]) => {
-    if (key === "sort") return false;
+    if (key === "sort" || key === "search") return false;
     
     if (Array.isArray(value)) {
       return value.length > 0;
