@@ -13,7 +13,7 @@ export const generateAuthCookie = async ({ prefix, value }: Props) => {
     httpOnly: true,
     path: "/",
     ...(process.env.NODE_ENV !== "development" && {
-      sameSite: "none",
+      sameSite: "lax",
       domain: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
       secure: true,
     }),
